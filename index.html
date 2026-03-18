@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcade Retro Moderno</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main id="app">
+        <!-- Dashboard -->
+        <section id="dashboard" class="view-section active">
+            <header>
+                <h1>Arcade Retro <span>Moderno</span></h1>
+                <p>Elige tu próximo desafío</p>
+                <i class="bi bi-browser-safari"></i>
+            </header>
+
+            <div class="game-cards">
+                <div class="game-card" id="card-snake" onclick="switchGame('snake')">
+                    <div class="icon">🐍</div>
+                    <h2>Culebrita</h2>
+                    <p>Clásico juego de reflejos y estrategia.</p>
+                    <button class="btn-play">Jugar Ahora</button>
+                </div>
+
+                <div class="game-card" id="card-tetris" onclick="switchGame('tetris')">
+                    <div class="icon">🧩</div>
+                    <h2>Tetris</h2>
+                    <p>Alinea los bloques y limpia las líneas.</p>
+                    <button class="btn-play">Jugar Ahora</button>
+                </div>
+
+                <div class="game-card" id="card-sudoku" onclick="switchGame('sudoku')">
+                    <div class="icon">🔢</div>
+                    <h2>Sudoku</h2>
+                    <p>Ponte a prueba con lógica y números.</p>
+                    <button class="btn-play">Jugar Ahora</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Screens -->
+        <section id="game-view" class="view-section">
+            <nav class="game-nav">
+                <button class="btn-back" onclick="goToDashboard()">← Volver</button>
+                <h2 id="current-game-title">Juego</h2>
+            </nav>
+
+            <div class="game-container">
+                <!-- Snake Container -->
+                <div id="container-snake" class="game-content">
+                    <div class="stats">Puntos: <span id="score-snake">0</span></div>
+                    <canvas id="canvas-snake" width="400" height="400"></canvas>
+                    <div class="controls-hint">Usa las flechas del teclado</div>
+                </div>
+
+                <!-- Tetris Container -->
+                <div id="container-tetris" class="game-content">
+                    <div class="stats">Líneas: <span id="score-tetris">0</span></div>
+                    <canvas id="canvas-tetris" width="240" height="400"></canvas>
+                    <div class="controls-hint">Flechas para mover/rotar</div>
+                </div>
+
+                <!-- Sudoku Container -->
+                <div id="container-sudoku" class="game-content">
+                    <div class="sudoku-grid" id="sudoku-grid"></div>
+                    <div class="sudoku-controls">
+                        <div class="number-pad">
+                            <button onclick="inputSudoku(1)">1</button>
+                            <button onclick="inputSudoku(2)">2</button>
+                            <button onclick="inputSudoku(3)">3</button>
+                            <button onclick="inputSudoku(4)">4</button>
+                            <button onclick="inputSudoku(5)">5</button>
+                            <button onclick="inputSudoku(6)">6</button>
+                            <button onclick="inputSudoku(7)">7</button>
+                            <button onclick="inputSudoku(8)">8</button>
+                            <button onclick="inputSudoku(9)">9</button>
+                            <button onclick="inputSudoku(0)"
+                                style="grid-column: span 3; background: var(--secondary);">Borrar</button>
+                        </div>
+                        <button class="btn-action" onclick="newSudoku()">Nuevo Juego</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="main.js"></script>
+    <script src="snake.js"></script>
+    <script src="tetris.js"></script>
+    <script src="sudoku.js"></script>
+</body>
+
+</html>
