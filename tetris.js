@@ -143,9 +143,18 @@ function drawBlock(x, y, color) {
 }
 
 function handleTetrisKey(e) {
-    if (e.key === 'ArrowLeft') { piece.x--; if (collision()) piece.x++; }
-    if (e.key === 'ArrowRight') { piece.x++; if (collision()) piece.x--; }
-    if (e.key === 'ArrowDown') { piece.y++; if (collision()) piece.y--; }
-    if (e.key === 'ArrowUp') { rotatePiece(); }
+    if (e.key === 'ArrowLeft') moveTetris('left');
+    if (e.key === 'ArrowRight') moveTetris('right');
+    if (e.key === 'ArrowDown') moveTetris('down');
+    if (e.key === 'ArrowUp') moveTetris('rotate');
+    drawTetris();
+}
+
+function moveTetris(dir) {
+    if (!piece) return;
+    if (dir === 'left') { piece.x--; if (collision()) piece.x++; }
+    if (dir === 'right') { piece.x++; if (collision()) piece.x--; }
+    if (dir === 'down') { piece.y++; if (collision()) piece.y--; }
+    if (dir === 'rotate') { rotatePiece(); }
     drawTetris();
 }

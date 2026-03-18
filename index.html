@@ -63,14 +63,32 @@
                 <div id="container-snake" class="game-content">
                     <div class="stats">Puntos: <span id="score-snake">0</span></div>
                     <canvas id="canvas-snake" width="400" height="400"></canvas>
-                    <div class="controls-hint">Usa las flechas del teclado</div>
+                    <div class="controls-hint">Usa las flechas o el control táctil</div>
+
+                    <!-- Mobile Controls for Snake -->
+                    <div class="mobile-controls d-pad">
+                        <button class="btn-ctrl up" onclick="changeDirection('up')">▲</button>
+                        <div class="mid-ctrl">
+                            <button class="btn-ctrl left" onclick="changeDirection('left')">◀</button>
+                            <button class="btn-ctrl right" onclick="changeDirection('right')">▶</button>
+                        </div>
+                        <button class="btn-ctrl down" onclick="changeDirection('down')">▼</button>
+                    </div>
                 </div>
 
                 <!-- Tetris Container -->
                 <div id="container-tetris" class="game-content">
                     <div class="stats">Líneas: <span id="score-tetris">0</span></div>
                     <canvas id="canvas-tetris" width="240" height="400"></canvas>
-                    <div class="controls-hint">Flechas para mover/rotar</div>
+                    <div class="controls-hint">Usa las flechas o los botones</div>
+
+                    <!-- Mobile Controls for Tetris -->
+                    <div class="mobile-controls tetris-btns">
+                        <button class="btn-ctrl" onclick="moveTetris('left')">◀</button>
+                        <button class="btn-ctrl" onclick="moveTetris('rotate')">↻</button>
+                        <button class="btn-ctrl" onclick="moveTetris('right')">▶</button>
+                        <button class="btn-ctrl btn-wide" onclick="moveTetris('down')">▼</button>
+                    </div>
                 </div>
 
                 <!-- Sudoku Container -->

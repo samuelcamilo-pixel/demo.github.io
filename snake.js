@@ -118,8 +118,15 @@ function drawSnake() {
 }
 
 function handleSnakeKey(e) {
-    if (e.key === 'ArrowUp' && dy === 0) { dx = 0; dy = -1; }
-    if (e.key === 'ArrowDown' && dy === 0) { dx = 0; dy = 1; }
-    if (e.key === 'ArrowLeft' && dx === 0) { dx = -1; dy = 0; }
-    if (e.key === 'ArrowRight' && dx === 0) { dx = 1; dy = 0; }
+    if (e.key === 'ArrowUp') changeDirection('up');
+    if (e.key === 'ArrowDown') changeDirection('down');
+    if (e.key === 'ArrowLeft') changeDirection('left');
+    if (e.key === 'ArrowRight') changeDirection('right');
+}
+
+function changeDirection(dir) {
+    if (dir === 'up' && dy === 0) { dx = 0; dy = -1; }
+    if (dir === 'down' && dy === 0) { dx = 0; dy = 1; }
+    if (dir === 'left' && dx === 0) { dx = -1; dy = 0; }
+    if (dir === 'right' && dx === 0) { dx = 1; dy = 0; }
 }

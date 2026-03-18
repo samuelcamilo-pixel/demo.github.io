@@ -72,8 +72,13 @@ body {
 }
 
 @keyframes move {
-    from { transform: translate(0, 0); }
-    to { transform: translate(100px, 100px); }
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(100px, 100px);
+    }
 }
 
 /* Dashboard Styles */
@@ -264,8 +269,14 @@ canvas {
     transition: background 0.2s;
 }
 
-.sudoku-cell:nth-child(3n) { border-right: 2px solid var(--text-white); }
-.sudoku-cell:nth-child(9n) { border-right: 1px solid #444; }
+.sudoku-cell:nth-child(3n) {
+    border-right: 2px solid var(--text-white);
+}
+
+.sudoku-cell:nth-child(9n) {
+    border-right: 1px solid #444;
+}
+
 .sudoku-cell:nth-child(n+19):nth-child(-n+27),
 .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
     border-bottom: 2px solid var(--text-white);
@@ -314,15 +325,85 @@ canvas {
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-@media (max-width: 600px) {
+/* Mobile Controls UI */
+.mobile-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 2rem;
+    width: 100%;
+}
+
+.btn-ctrl {
+    background: var(--glass);
+    border: 2px solid var(--primary);
+    color: var(--text-white);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-ctrl:active {
+    background: var(--primary);
+    transform: scale(0.9);
+}
+
+.mid-ctrl {
+    display: flex;
+    gap: 60px;
+}
+
+.d-pad .btn-ctrl {
+    background: rgba(99, 102, 241, 0.1);
+}
+
+.tetris-btns {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-wide {
+    width: 120px;
+    border-radius: 30px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 1rem;
+    }
+
+    canvas {
+        max-width: 100%;
+        height: auto;
+    }
+
     .sudoku-grid {
         width: 300px;
         height: 300px;
     }
+
     header h1 {
         font-size: 2.2rem;
     }
